@@ -49,8 +49,7 @@ For the complete colour palette with all 20 colours, see the [colours theme repo
 
 ```lua
 vim.pack.add({
-    name = "colours.nvim",
-    url = "https://github.com/overmeyers/colours.nvim",
+    "https://github.com/overmeyers/colours.nvim",
 })
 
 require("colours").setup()
