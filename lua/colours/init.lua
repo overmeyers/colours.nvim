@@ -4,6 +4,8 @@ local M = {}
 ---@field transparent? boolean (default: false)
 ---@field palette? table override
 
+M._config = {}
+
 ---@param base table
 ---@param override table
 ---@return table
@@ -21,7 +23,12 @@ end
 
 ---@param opts? ColoursConfig
 function M.setup(opts)
-	opts = opts or {}
+	M._config = vim.tbl_deep_extend("force", M._config, opts or {})
+end
+
+---@param opts? ColoursConfig
+function M.load(opts)
+	opts = vim.tbl_deep_extend("force", M._config, opts or {})
 
 	local palette_module = require("colours.palette")
 	local palette = palette_module.get()
@@ -33,7 +40,6 @@ function M.setup(opts)
 	require("colours.highlights").set_highlights(palette, opts.transparent)
 
 	vim.o.background = "dark"
-	vim.g.colours_loaded = true
 
 	local term = palette.terminal
 	if not term then
