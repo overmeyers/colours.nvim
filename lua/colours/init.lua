@@ -33,6 +33,7 @@ function M.setup(opts)
 	require("colours.highlights").set_highlights(palette, opts.transparent)
 
 	vim.o.background = "dark"
+	vim.g.colours_loaded = true
 
 	local term = palette.terminal
 	if not term then
