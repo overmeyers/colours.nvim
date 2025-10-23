@@ -1,0 +1,41 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        neovim-version: ['stable', 'nightly']
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Neovim
+        uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: ${{ matrix.neovim-version }}
+
+      - name: Test colorscheme loads
+        run: |
+          nvim --version
+          nvim --headless -c "set rtp+=." -c "colorscheme colours" -c "qa!" 2>&1
+
+      - name: Test setup function
+        run: |
+          nvim --headless -c "set rtp+=." -c "lua require('colours').setup()" -c "qa!" 2>&1
+
+      - name: Test transparent mode
+        run: |
+          nvim --headless -c "set rtp+=." -c "lua require('colours').setup({transparent=true})" -c "qa!" 2>&1
+
+      - name: Test palette override
+        run: |
+          nvim --headless -c "set rtp+=." -c "lua require('colours').setup({palette={error='#ff0000'}})" -c "qa!" 2>&1
